@@ -2,8 +2,6 @@
 
 <img width="740" alt="image" src="https://user-images.githubusercontent.com/28651727/202851592-60da01fc-806c-4694-bf44-991fdd991dc0.png">
 
-## Resource Server 토큰 발급
-
 1. 클라이언트 : OAuth 클라이언트 정보와 OAuth 제공자를 기반으로 OAuth인증 서버에 Authorization 코드 요청.
 2. 클라이언트 : Authorization 코드를 스프링 서버로 전달.
 3. 스프링서버 : Authorization코드를 기반으로 OAuth ResourceServer에 대한 AccessToken을 OAuth인증 서버에 발급요청
