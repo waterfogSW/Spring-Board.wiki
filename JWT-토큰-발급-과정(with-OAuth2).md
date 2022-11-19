@@ -8,7 +8,7 @@
 4. 스프링서버 : AccessToken을 기반으로 OAuth ResourceServer에 유저 정보 요청
 5. 스프링서버 : 유저정보를 기반으로 클라이언트를 위한 AccessToken, RefreshToken 발급
 
-### RestTemplate vs Webclient
+## RestTemplate vs Webclient
 
 - RestTemplate과 달리 WebClient의 경우 Non-Blocking, Asynchronous호출이 가능
 - 스프링 4.0에서 RestTemplate의 비동기 문제를 해결하기 위해 AsyncRestTemplate을 잠깐 사용하긴 했지만, 현재 deprecated 된 상태이며, RestTemplate은 Spring 5부터 deprecated된 상태
