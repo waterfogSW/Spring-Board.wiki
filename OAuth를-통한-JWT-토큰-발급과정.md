@@ -1,4 +1,4 @@
-# 토큰 발급 과정 전체 로직
+## 토큰 발급 과정
 
 <img width="740" alt="image" src="https://user-images.githubusercontent.com/28651727/202851592-60da01fc-806c-4694-bf44-991fdd991dc0.png">
 
