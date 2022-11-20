@@ -20,7 +20,7 @@ H.Token이 동일하고 유효기간도 지나지 않았다면 새로운 Access 
 
 ## Refresh token의 장점
 
-- 짧은 만료시간으로 AccessToken이 탈취되었을때의 위험을 줄일 수 있습니다.
+- AccessToken의 만료시간을 짧게 하여 토큰이 탈취되었을때의 위험을 줄일 수 있습니다.
 - Refresh Token의 경우 Access Token만료시에만 주고 받기 때문에 탈취 위험이 적습니다.
 - Refresh Token이 탈취되었다고 판단했을때 refresh token을 삭제하여 위협을 줄일 수 있습니다.
 
