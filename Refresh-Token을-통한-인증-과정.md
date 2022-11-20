@@ -2,8 +2,7 @@
 
 ![image](https://user-images.githubusercontent.com/28651727/200742608-30ef7b01-15aa-489d-bd70-f3d0b7a4b572.png)
 
-- A. 사용자가 ID , PW를 통해 로그인합니다.
-- A.1. 서버에서는 회원 DB에서 값을 비교합니다.
+- A. 사용자가 로그인을 합니다.
 - B. 로그인이 완료되면 Access Token, Refresh Token을 발급합니다. 이때 회원DB에 Refresh Token을 저장해둡니다.
 - B.1. 서버는 바디로 Acces Token, Refresh Token을 응답합니다.
 - B.2. 사용자는 Access Token은 private변수에, Refresh Token은 쿠키에 저장해 둡니다.
