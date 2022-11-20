@@ -1,4 +1,4 @@
-# Refresh Token을 통한 인증 과정
+## 인증 과정
 
 ![image](https://user-images.githubusercontent.com/28651727/200742608-30ef7b01-15aa-489d-bd70-f3d0b7a4b572.png)
 
