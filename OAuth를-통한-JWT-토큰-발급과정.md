@@ -16,7 +16,7 @@
 
 > As of 5.0 this class is in maintenance mode, with only minor requests for changes and bugs to be accepted going forward. Please, consider using the WebClient which has a more modern API and supports sync, async, and streaming scenarios.
 
-### M1맥 webflux의존성 문제
+## Webclient : M1맥 webflux의존성 문제
 
 m1맥에서 spring-boot-starter-webflux 의존성을 사용하여 스프링 애플리케이션을 구동하는 경우 다음과 같은 문제가 발생한다.
 
