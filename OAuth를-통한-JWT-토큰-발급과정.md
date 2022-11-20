@@ -15,4 +15,20 @@
 - 물론 현재 프로젝트에서 비동기 호출을 사용할 필요는 없지만, 굳이 deprecated될 resttemplate을 사용하여 버전 업데이트에 따른 수정을 감수할 필요는 없으므로 webclient를 사용
 
 > As of 5.0 this class is in maintenance mode, with only minor requests for changes and bugs to be accepted going forward. Please, consider using the WebClient which has a more modern API and supports sync, async, and streaming scenarios.
->
+
+### M1맥 webflux의존성 문제
+
+m1맥에서 spring-boot-starter-webflux 의존성을 사용하여 스프링 애플리케이션을 구동하는 경우 다음과 같은 문제가 발생한다.
+
+```bash
+Caused by: java.lang.UnsatisfiedLinkError: could not load a native library: netty_resolver_dns_native_macos_aarch_64
+	at io.netty.util.internal.NativeLibraryLoader.load(NativeLibraryLoader.java:239) ~[netty-common-4.1.84.Final.jar:4.1.84.Final]
+```
+
+이는 m1맥에서 native library를 로드하지 못해서 생기는 문제로 다음 의존성을 추가하면 해결할 수 있다.
+
+```bash
+implementation("io.netty:netty-resolver-dns-native-macos:4.1.79.Final:osx-aarch_64")
+```
+
+배포할때는 인텔맥 환경에 배포하는것이 아닌 이상 굳이 제외할 필요는 없다.
