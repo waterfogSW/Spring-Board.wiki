@@ -32,3 +32,41 @@ implementation("io.netty:netty-resolver-dns-native-macos:4.1.79.Final:osx-aarch_
 ```
 
 배포할때는 인텔맥 환경에 배포하는것이 아닌 이상 굳이 제외할 필요는 없다.
+
+## Redis 설정
+
+master slave replication을 통해 쓰기 읽기작업의 부하를 분산시켰다.
+
+**RedisConfig.java**
+```java
+  @Bean
+  public RedisConnectionFactory redisConnectionFactory() {
+    LettuceClientConfiguration clientConfig = LettuceClientConfiguration.builder()
+                                                                        .readFrom(REPLICA_PREFERRED)
+                                                                        .build();
+    RedisProperties.RedisInfo masterInfo = redisProperties.master();
+    RedisProperties.RedisInfo slaveInfo = redisProperties.slave();
+
+    RedisStaticMasterReplicaConfiguration redisConfig =
+        new RedisStaticMasterReplicaConfiguration(masterInfo.host(), masterInfo.port());
+
+    redisConfig.addNode(slaveInfo.host(), slaveInfo.port());
+
+    return new LettuceConnectionFactory(redisConfig, clientConfig);
+  }
+```
+
+**docker-compose.yml**
+```yml
+  board-redis-master:
+    container_name: board-redis-master
+    image: redis:latest
+    ports:
+      - "6379:6379"
+  board-redis-slave:
+    container_name: board-redis-slave
+    image: redis:latest
+    ports:
+      - "6479:6379"
+    command: redis-server --slaveof board-redis-master 6379
+```
