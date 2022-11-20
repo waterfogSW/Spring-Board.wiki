@@ -6,7 +6,6 @@
 - B. 로그인이 완료되면 Access Token, Refresh Token을 발급합니다. 이때 Redis에 Refresh Token을 저장해둡니다.
 - B.1. 서버는 바디로 Acces Token, Refresh Token을 응답합니다.
 - B.2. 사용자는 Access Token은 private변수에, Refresh Token은 쿠키에 저장해 둡니다.
-
 - C. Access Token을 헤더에 실어 요청을 보냅니다.
 - D. Access Token을 검증하여 이에 맞는 데이터를 보냅니다.
 - E. (만료된)Access Token을 헤더에 실어 요청을 보냅니다.
