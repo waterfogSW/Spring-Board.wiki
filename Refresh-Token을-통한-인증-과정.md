@@ -13,9 +13,10 @@
 
 > 사용자(프론트엔드)에서 Access Token의 Payload를 통해 유효기간을 알 수 있습니다. 따라서 프론트엔드 단에서 API 요청 전에 토큰이 만료됐다면 바로 재발급 요청을 할 수도 있습니다.
 
-- G. 사용자는 Refresh Token을 서버로 보냅니다.
-- G.1. 서버는 받은 Refresh Token과 사용자의 DB에 저장되어 있던 Refresh Token을 비교합니다.
-H.Token이 동일하고 유효기간도 지나지 않았다면 새로운 Access Token을 발급하고, 헤더에 실어 응답합니다.
+- G. 사용자는 AccessToken과 Refresh Token을 서버로 보냅니다.
+- G.1. 서버는 받은 Refresh Token을 통해 Redis에 RefreshToken이 존재하는지 조회합니다. 
+  - 존재할경우 새로운 AccessToken을 발급합니다.
+  - 존재하지 않을경우 로그인페이지로 리다이렉트합니다.
 
 ## Refresh token의 장점
 
