@@ -9,3 +9,7 @@
 ## 토큰에 권한 정보를 담기로 결정했다
 - refresh token까지 도입하여 access token의 만료시간을 짧게한 만큼 잘못된 권한 발급으로 인한 리스크가 크지 않을것
 - 매번 DB에서 권한정보를 조회하는것보단 토큰에서 권한 정보를 가져오는것이 성능상 좋을것이다.
+
+## Reference
+
+https://stackoverflow.com/questions/47224931/is-setting-roles-in-jwt-a-best-practice
