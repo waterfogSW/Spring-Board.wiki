@@ -163,6 +163,7 @@ public void postHandle(
 ```
 
 **인터셉터 등록**
+
 WebMvcConfigure를 구현하여 작성한 인터셉터를 등록하였다.
 
 ```java
