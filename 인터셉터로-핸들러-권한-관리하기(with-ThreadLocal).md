@@ -162,6 +162,24 @@ public void postHandle(
 ...
 ```
 
+**인터셉터 등록**
+WebMvcConfigure를 구현하여 작성한 인터셉터를 등록하였다.
+
+```java
+@Configuration
+@RequiredArgsConstructor
+public class WebConfig implements WebMvcConfigurer {
+
+  private final AuthenticationInterceptor authenticationInterceptor;
+
+  @Override
+  public void addInterceptors(InterceptorRegistry registry) {
+    registry.addInterceptor(authenticationInterceptor);
+  }
+
+}
+```
+
 
 ## 📸 동작 확인
 
