@@ -2,7 +2,7 @@
 
 무엇보다 컨트롤러 메서드와 관련된 로직이 컨트롤러가 아니라`SecurityConfig`클래스에 동떨어져 있어 매번 메서드가 추가될 때마다 설정 클래스를 같이 수정해 주어야 했다.
 
-```
+```java
 ...
     http.authorizeRequests()
         .antMatchers(HttpMethod.POST, "/api/v1/products").hasAnyRole("USER")
@@ -20,7 +20,7 @@
 
 🤔 컨트롤러 메서드에 다음과 같이 간단하게 어노테이션을 붙여서 권한 관련 설정을 응집도 있게 구현할 수는 없을까?
 
-```
+```java
 @Slf4j
 @RestController
 @RequiredArgsConstructor
@@ -58,7 +58,7 @@ public class TestController {
 
 핸들러 동작전 요청에 대한 인가를 진행해야 하므로 `preHandle()` 메서드에 관련 로직을 구현하였다.
 
-```
+```java
 @Override
 public boolean preHandle(
     HttpServletRequest request,
@@ -108,7 +108,7 @@ public boolean preHandle(
 
 handlerMethod의 getMethodAnnotation을 통해 어노테이션에 지정된 권한을 확인하였다.
 
-```
+```java
 private Role getMethodRole(HandlerMethod handlerMethod) {
   return Objects.requireNonNull(handlerMethod.getMethodAnnotation(Auth.class))
                 .role();
@@ -118,7 +118,7 @@ private Role getMethodRole(HandlerMethod handlerMethod) {
 **AuthenticationContextHolder**  
 SpringSecurityContextHolder를 참고하여 작성하였다.
 
-```
+```java
 public class AuthenticationContextHolder {
 
   private static final ThreadLocal<Authentication> authenticationHolder = new ThreadLocal<>();
@@ -149,7 +149,7 @@ public class AuthenticationContextHolder {
 
 때문에 핸들러가 요청을 처리하고 return하면 ThreadLocal의 값을 제거하도록 인터셉터의 `postHandler()` 로직을 다음과 같이 구현하였다.
 
-```
+```java
 ...
 @Override
 public void postHandle(
@@ -166,7 +166,7 @@ public void postHandle(
 **인터셉터 등록**  
 WebMvcConfigure를 구현하여 작성한 인터셉터를 등록하였다.
 
-```
+```java
 @Configuration
 @RequiredArgsConstructor
 public class WebConfig implements WebMvcConfigurer {
@@ -185,7 +185,7 @@ public class WebConfig implements WebMvcConfigurer {
 
 테스트 핸들러를 작성하고 동작을 확인하였다.
 
-```
+```java
 @Slf4j
 @RestController
 @RequiredArgsConstructor
@@ -233,7 +233,7 @@ public class TestController {
 
 따라서 다음과 같이 인증을 진행하는 로직을 필터로 분리하였다.
 
-```
+```java
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -268,7 +268,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
 기존 인터셉터의 책임은 인가로 축소하였다.
 
-```
+```java
 @Component
 @RequiredArgsConstructor
 public class AuthenticationInterceptor implements HandlerInterceptor {
