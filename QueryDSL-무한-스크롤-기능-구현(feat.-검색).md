@@ -98,7 +98,9 @@ public class BoardQueryRepository {
         "title": "Lodge",
         "description": "Malawi matrix Cambridgeshire"
     },
-		...
+
+    ...
+
     {
         "id": 33,
         "title": "Avon",
@@ -118,7 +120,9 @@ public class BoardQueryRepository {
         "title": "holistic",
         "description": "analyzing Fresh Senior facilitate Practical"
     },
-		//...
+
+    ...
+
     {
         "id": 23,
         "title": "Bedfordshire",
