@@ -35,7 +35,7 @@
 ## 🧸 Plus alpha
 
 **성능 개선**
-- ngrinder
+- ngrinder 부하 테스트 진행
 - redis 캐시 적용
 - 검색 인덱싱 적용
 - 채팅서버 netty
