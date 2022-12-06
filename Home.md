@@ -35,16 +35,17 @@
 ## 🧸 Plus alpha
 
 **성능 개선**
-- ngrinder 부하 테스트 진행
-- redis 캐시 적용
-- 검색 인덱싱 적용
-- 채팅서버 netty
-- 채팅 이력 관리 nosql도입
+- [ ] ngrinder 부하 테스트 진행
+- [ ] redis 캐시 적용
+- [ ] 검색 인덱싱 적용
+- [ ] 채팅서버 netty
+- [ ] 채팅 이력 관리 nosql도입
 
 **코드 개선**
-- aop 적용
+- [ ] aop 적용
+- [X] 인터셉터 적용
 
 **Devops**
-- 운영환경, 개발환경 분리
-- Nginx 로드밸런싱
-- AWS autoscaling 적용
+- [ ] 운영환경, 개발환경 분리
+- [ ] Nginx 로드밸런싱
+- [ ] AWS autoscaling 적용
