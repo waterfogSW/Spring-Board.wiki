@@ -133,7 +133,7 @@ spring:
           lob:
             non_contextual_creation: true
 ```
-datasource 의 url에는 `TC_REUSABLE=true`옵션을 반드시 붙여줘야합니다.
+datasource 의 url에는 `TC_REUSABLE=true`옵션을 반드시 붙여주어야합니다.
 
 **BaseRepositoryTest.java**
 ```java
