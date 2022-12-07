@@ -60,21 +60,8 @@ public class BaseRepositoryTest {
 ```
 테스트 컨테이너 사용을 위한 클래스를 따로 정의하여 테스트 클래스마다 상속하여 사용할 수 있도록 정의하였습니다. 이때 테스트 컨테이너는 static으로 선언하여 단위테스트간 테스트컨테이너를 공유하도록 설정하였습니다.
 
-## 🛟 TestContainer LifeCycle
-테스트 컨테이너의 LifeCycle은 다음과 같이 두가지 형태가 존재합니다.
-
-**SharedContainer**
-
-```java
-@Testcontainers
-class MixedLifecycleTests {
-
-    // will be shared between test methods
-    @Container
-    private static final MySQLContainer MY_SQL_CONTAINER = new MySQLContainer();
-```
-
-static 키워드를 붙여 선언하게 되면 모든 단위테스트에서 테스트 컨테이너를 공유합니다. 단위테스트마다 테스트 컨테이너를 재시작 하지 않기 때문에 테스트 시간을 단축 시킬수 있지만 각 테스트가 컨테이너를 공유하는 만큼 테스트의 격리수준이 떨어진다는 단점이 있습니다.
+### 🛟 TestContainer LifeCycle
+이때 테스트 컨테이너의 LifeCycle은 다음과 같이 세가지 형태가 존재합니다.
 
 **RestartedContainer**
 ```
@@ -89,4 +76,84 @@ class MixedLifecycleTests {
         .withPassword("secret");
 
 ```
-테스트 컨테이너를 인스턴스 필드로 선언하여 사용하게 되면 매 단위테스트마다 컨테이너를 재시작합니다. 
+테스트 컨테이너를 인스턴스 필드로 선언하여 사용하게 되면 매 단위테스트마다 컨테이너를 재시작합니다.  매번 컨테이너를 재시작하기 때문에 테스트 속도가 떨어진다는 단점이 있습니다.
+
+**SharedContainer**
+```java
+@Testcontainers
+class MixedLifecycleTests {
+
+    // will be shared between test methods
+    @Container
+    private static final MySQLContainer MY_SQL_CONTAINER = new MySQLContainer();
+```
+
+static 키워드를 붙여 선언하게 되면 해당 클래스의 모든 단위테스트에서 테스트 컨테이너를 공유합니다. 단위테스트마다 테스트 컨테이너를 재시작 하지 않기 때문에 테스트 시간을 단축 시킬수 있지만 각 테스트가 컨테이너를 공유하는 만큼 테스트의 격리수준이 떨어진다는 단점이 있습니다.
+
+**SingletonContainer**
+```java
+abstract class AbstractContainerBaseTest {
+
+    static final MySQLContainer MY_SQL_CONTAINER;
+
+    static {
+        MY_SQL_CONTAINER = new MySQLContainer();
+        MY_SQL_CONTAINER.start();
+    }
+}
+
+class FirstTest extends AbstractContainerBaseTest {
+
+    @Test
+    void someTestMethod() {
+        //test
+    }
+}
+```
+
+추상클래스를 통해 테스트 컨테이너를 시작하고 해당 추상 클래스를 상속하는 테스트 클래스들이 테스트 컨테이너를 공유하게 할 수 있습니다.
+
+## TestContainerReuse
+하지만 테스트 컨테이너를 사용함에 있어 무엇보다도 가장 큰 병목은 도커 이미지파일을 가져와 빌드하는 과정에 있습니다. 테스트를 실행할때마다 이러한 과정이 반복되어 테스트 속도가 크게 저하되는데, TestContainer 재사용 옵션을 통해 기존 도커이미지를 재사용하여 병목을 없앨 수 있습니다.
+
+**application-test.yml**
+```yaml
+spring:
+  datasource:
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+    url: jdbc:tc:mysql:8:///TC_REUSABLE=true
+  jpa:
+    hibernate:
+      ddl-auto: create
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
+```
+datasource 의 url에는 `TC_REUSABLE=true`옵션을 반드시 붙여줘야합니다.
+
+**BaseRepositoryTest.java**
+```java
+@SpringBootTest
+@ActiveProfiles("test")
+public abstract class BaseRepositoryTest {
+
+  @Autowired
+  protected EntityManager entityManager;
+
+  static final MySQLContainer<?> MY_SQL_CONTAINER;
+
+  static {
+    //코드에 재사용 설정을 명시하여 응집도 있게 구성하였다.
+    TestcontainersConfiguration.getInstance().updateUserConfig("testcontainers.reuse.enable", "true");
+    //프로덕션 환경과 도커 이미지를 일치시켰다.
+    MY_SQL_CONTAINER = new MySQLContainer<>("mysql:8").withReuse(true);
+  }
+
+}
+```
+
+위와 같이 구성할 경우 테스트 컨테이너를 새로 빌드하는 병목은 없앨 수 있지만, 테스트를 사용하지 않을때에도 테스트 서버가 동작하게 되므로 로컬 환경의 메모리가 걱정되면 매번 종료시켜줘야 합니다. 번거롭지만, 병목을 크게 줄여주는 만큼 가장 좋은 방법이라 생각합니다.
