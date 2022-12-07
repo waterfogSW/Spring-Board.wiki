@@ -45,23 +45,8 @@ spring:
 
 host, username,  password와 같은 데이터베이스와 관련한 설정들은 자바 코드로 정의할 수 있으니 따로 프로파일에 적어두지 않아도 됩니다.
 
-**BaseRepositoryTest.java**
-```java
-@SpringBootTest
-@Testcontainers
-@ActiveProfiles("test")
-public class BaseRepositoryTest {
-
-  @Container
-  private static final GenericContainer<?> MY_SQL_CONTAINER =
-      new GenericContainer<>("mysql/mysql-server:8.0");
-
-}
-```
-테스트 컨테이너 사용을 위한 클래스를 따로 정의하여 테스트 클래스마다 상속하여 사용할 수 있도록 정의하였습니다. 이때 테스트 컨테이너는 static으로 선언하여 단위테스트간 테스트컨테이너를 공유하도록 설정하였습니다.
-
-### 🛟 TestContainer LifeCycle
-이때 테스트 컨테이너의 LifeCycle은 다음과 같이 세가지 형태가 존재합니다.
+## 🛟 TestContainer LifeCycle
+테스트 컨테이너의 LifeCycle은 다음과 같이 세가지 형태가 존재합니다.
 
 **RestartedContainer**
 ```
@@ -113,7 +98,7 @@ class FirstTest extends AbstractContainerBaseTest {
 
 추상클래스를 통해 테스트 컨테이너를 시작하고 해당 추상 클래스를 상속하는 테스트 클래스들이 테스트 컨테이너를 공유하게 할 수 있습니다.
 
-## TestContainerReuse
+## ♻️ TestContainerReuse
 하지만 테스트 컨테이너를 사용함에 있어 무엇보다도 가장 큰 병목은 도커 이미지파일을 가져와 빌드하는 과정에 있습니다. 테스트를 실행할때마다 이러한 과정이 반복되어 테스트 속도가 크게 저하되는데, TestContainer 재사용 옵션을 통해 기존 도커이미지를 재사용하여 병목을 없앨 수 있습니다.
 
 **application-test.yml**
