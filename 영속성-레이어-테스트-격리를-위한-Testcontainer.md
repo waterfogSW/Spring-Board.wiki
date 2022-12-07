@@ -49,7 +49,7 @@ host, username,  password와 같은 데이터베이스와 관련한 설정들은
 테스트 컨테이너의 LifeCycle은 다음과 같이 세가지 형태가 존재합니다.
 
 **RestartedContainer**
-```
+```java
 @Testcontainers
 class MixedLifecycleTests {
 
