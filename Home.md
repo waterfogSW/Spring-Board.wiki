@@ -36,18 +36,26 @@
 ## 🧸 Plus alpha
 
 **성능 개선**
-- [ ] ngrinder 부하 테스트 진행
-- [ ] redis 캐시 적용
-- [ ] 검색 인덱싱 적용
-- [ ] 채팅서버 netty
-- [ ] 채팅 이력 관리 nosql 도입
+- [ ] 검증을 위한 ngrinder 부하테스트 진행
+- [ ] 검색 속도 향상을 위한 redis 캐시 적용
+- [ ] 검색 속도 향상을 위한 인덱싱 적용
+- [ ] 동시접속 부하를 줄이기 위한 Netty + Websocket
+- [ ] 채팅 이력 Scaleout을 고려한 Nosql 도입
 
 **코드 개선**
-- [ ] aop 적용
-- [X] 인터셉터 적용
+- [ ] 응집도를 위한 aop 적용
+- [X] 응집도를 위한 인터셉터 적용
 - [X] 의존성 관리를 위한 멀티모듈 적용
+- [ ] 코드 smell을 맡기 위한 Sonarqube 도입
 
 **Devops**
 - [ ] 운영환경, 개발환경 분리
-- [ ] Nginx 로드밸런싱
-- [ ] AWS autoscaling 적용
+- [ ] 부하분산과 SSL적용을 위한 Nginx 도입
+- [ ] 대용량 트래픽 대비를 위한 AWS autoscaling 적용
+- [X] 개발 및 배포 편리성을 위한 도커 도입
+
+**Test**
+- [ ] 부족한 테스트 파악을 위한 Jacoco도입
+- [ ] 부하분산과 SSL적용을 위한 Nginx 도입
+- [ ] 대용량 트래픽 대비를 위한 AWS autoscaling 적용
+- [X] 개발 및 배포 편리성을 위한 도커 도입
