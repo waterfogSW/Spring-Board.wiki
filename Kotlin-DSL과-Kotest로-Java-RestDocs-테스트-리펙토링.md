@@ -1,6 +1,6 @@
 ## 👻 Java Restdocs코드
 
-```
+```java
 @Nested
 @DisplayName("POST")
 class DescribePOST {
@@ -36,7 +36,7 @@ class DescribePOST {
 
 하지만 간단하게 주석으로 다음과 같은 스타일의 테스트 코드를 작성하는 것에 비해 `@Nested`어노테이션을 매번 붙여주어야 하고, 클래스명들도 정의해 주어야 해서 테스트 작성시간이 오래 걸린다는 생각이 들었다.
 
-```
+```java
 @Test
 void test() {
   //given
@@ -73,7 +73,7 @@ Kotest에는 여러 언어의 테스트프레임워크로부터 영감을 받은
 
 **Java - Junit**
 
-```
+```java
 @Nested
 @DisplayName("...")
 class Describe... {
@@ -95,7 +95,7 @@ class Describe... {
 
 **Kotlin - Kotest**
 
-```
+```kotlin
 describe("...") {
   context("...") {
     it("...") {
@@ -113,7 +113,7 @@ Kotlin DSL 을 활용하니 테스트 코드가 훨씬 눈에 잘 들어온다. 
 
 테스트 하려는 클래스는 컨트롤러 계층의 BoardRestController클래스로 서비스 계층에 대해 다음과 같은 의존성을 갖고 있었다.
 
-```
+```java
 public class BoardRestController {
 
   private final BoardCommandService boardCommandService;
@@ -122,7 +122,7 @@ public class BoardRestController {
 
 기존 테스트 코드는 `@MockBean`을 통해 두 서비스 클래스를 모킹 하고 있었는데, Koltin에서 역시 동일하게 사용가능하므로 다음과 같이 테스트를 작성해 주었다.
 
-```
+```kotlin
 class BoardRestControllerTest(
   @MockBean
   private val commandService: BoardCommandService,
@@ -133,7 +133,7 @@ class BoardRestControllerTest(
 
 이후 DCI 테스팅 스타일을 활용해 Restdocs코드까지 다음과 같이 작성해 주었다. @Nested와 불필요한 클래스 선언 코드들이 사라지니 조금 더 깔끔해진 느낌이다.
 
-```
+```kotlin
 describe("POST : /api/v1/boards") {
   val url = "/api/v1/boards"
   context("유효한 요청이 전달 되면") {
@@ -166,7 +166,7 @@ Standard Library나 외부 라이브러리를 사용하는 경우 새로운 함�
 
 우선 andDo() 메서드를 가지고 있는 클래스에 코틀린 확장함수로 andDocument() 함수를 다음과 같이 구현하여 반복되는. andDo(document(... 호출을 개선하였다.
 
-```
+```kotlin
 fun ResultActions.andDocument(
   identifier: String,
   vararg snippets: Snippet
@@ -175,7 +175,7 @@ fun ResultActions.andDocument(
 }
 ```
 
-```
+```kotlin
 it("201 응답") {
       mockMvc
           .perform(request)
@@ -191,7 +191,7 @@ it("201 응답") {
 
 우선 description과 optional 과같은 descriptor의 체이닝 메서드들을 중위함수로 처리할 수 있도록 RestDocField를 구현하였다.
 
-```
+```kotlin
 class RestDocField(
   val descriptor: FieldDescriptor
 ) {
@@ -220,7 +220,7 @@ class RestDocField(
 
 긜고 문자열을 통해 descriptor를 정의할 수 있도록 문자열에 대한 확장함수를 구현하였다.
 
-```
+```kotlin
 infix fun String.fieldType(
   docsFieldType: DocsFieldType
 ): RestDocField {
@@ -251,7 +251,7 @@ fun responseBody(vararg fields: RestDocField): ResponseFieldsSnippet =
 
 **적용 후**
 
-```
+```kotlin
 describe("POST : /api/v1/boards") {
   val url = "/api/v1/boards"
   context("유효한 요청이 전달 되면") {
@@ -281,7 +281,7 @@ describe("POST : /api/v1/boards") {
 
 **좀 더 파라미터가 많은 예시**
 
-```
+```kotlin
 describe("GET : /api/v1/boards/{id}") {
   val url = "/api/v1/boards/{id}"
   context("유효한 요청이 전달 되면") {
