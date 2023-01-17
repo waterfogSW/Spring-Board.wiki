@@ -53,7 +53,8 @@ implementation("io.netty:netty-resolver-dns-native-macos:4.1.79.Final:osx-aarch_
 
 ## Redis 설정
 
-master slave replication을 통해 쓰기 읽기작업의 부하를 분산시켰다.
+- 캐시서버를 한대만 둘 경우 단일 장애 지점이 될 가능성이 높다.
+- master slave replication을 통해 쓰기 읽기작업의 부하를 분산시켰다.
 
 **RedisConfig.java**
 ```java
