@@ -217,7 +217,7 @@ public class TestController {
 
 -   `@Auth`가 메서드에 붙어있지 않으면 토큰을 Resolve 하여 AuthenticationContextHolder에 정보를 저장하는 인증 과정이 진행되지 않는다.
     -   토큰을 전달했음에도 불구하고 컨텍스트에서 유저 정보를 조회할 수 없는 상황이 발생할 수 있음.
--   Token Resolve를 하는 과정 인터셉터에서 진행되어 Spring Web MVC에 종속적이다.
+-   Token Resolve를 하는 과정이 인터셉터에서 진행되어 Spring Web MVC에 종속적이다.
 -   해당 인터셉터 클래스의 책임이 2가지 이상이다.
     -   토큰을 Resolve하여 회원 정보를 컨텍스트에 저장하는 책임
     -   권한을 확인하여 메서드 실행 인가를 하는 책임
