@@ -50,7 +50,7 @@ public class TestController {
 -   AOP를 활용해 부가기능을 적용하기 위해서는 어디에 부가기능을 적용할지 결정하는 포인트 컷을 작성해 주어야 한다. 컨트롤러는 리턴 타입과 파라미터가 일정하지 않아 포인트 컷의 작성이 어렵다.
 -   Interceptor의 경우 스프링 컨텍스트에서 관리하기 때문에 빈을 주입받을 수 있고, 엔드포인트와 메서드에 따른 적절한 핸들러를 매핑한 이후에 동작하기 때문에 핸들러에 대한 정보를 얻을 수 있다. **즉 어노테이션 정보를 얻을 수 있다.**
 
-위와 같은 이유로 Interceptor를 통해 인가 기능을 구현하였습니다. Interceptor를 구현하기 위해선 `HandlerInterceptor`를 구현해야 한다. `HandlerInterceptor`는 다음의 3가지 메서드를 제공한다.
+위와 같은 이유로 Interceptor를 통해 인가 기능을 구현하였다. Interceptor를 구현하기 위해선 `HandlerInterceptor`를 구현해야 한다. `HandlerInterceptor`는 다음의 3가지 메서드를 제공한다.
 
 -   preHandle(..): 핸들러 동작전 실행할 로직을 정의
 -   postHandle(..): 핸들러 동작후 실행할 로직을 정의
