@@ -90,11 +90,5 @@ implementation("io.netty:netty-resolver-dns-native-macos:4.1.79.Final:osx-aarch_
     command: redis-server --slaveof board-redis-master 6379
 ```
 
-## 한번 Access Token을 발급받은 Authorization code는 재사용이 가능할까?
 
-정답은 PKCE에 있다.
-
-When using Google's OAuth implementation, the authorization code is typically invalidated after it is exchanged for an access token. This is because Google implements the authorization code flow with PKCE.
-
-In the PKCE flow, the authorization code is tied to a specific code verifier and code challenge, and can only be exchanged for an access token by the client that initiated the authorization request. After the authorization code is exchanged for an access token, it is no longer valid and cannot be used again. This helps to prevent various security threats, such as replay attacks, and ensures that the authorization code is only used by the intended party.
 
